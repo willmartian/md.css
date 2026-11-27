@@ -1,77 +1,336 @@
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
 label {
-    cursor: pointer;
+  cursor: pointer;
 }
 
-*:focus-visible {
-    outline-color: var(--focus-outline-color);
-    outline-width: 3px;
-    outline-style: solid;
+label:has(+ :is(input:not([type="checkbox"], [type="radio"]), select, textarea)) {
+  display: block;
+  color: var(--strong-color);
 }
 
-/* Radio */
-
-input[type="radio"] {
-    /* Add if not using autoprefixer */
-    -webkit-appearance: none;
-    appearance: none;
-    /* For iOS < 15 to remove gradient background */
-    background-color: unset;
-    /* Not removed via appearance */
-    margin: 0;
-
-    cursor: pointer;
-
-    &~label {
-        padding-left: 1rem;
-    }
+legend {
+  padding: 0;
+  color: var(--strong-color);
+  font-weight: 600;
 }
 
-input[type="radio"]::before {
-    content: var(--radio-content);
-    background: linear-gradient(90deg, var(--text-color) 1ch, var(--anchor-color) 1ch, var(--anchor-color) 2ch, var(--text-color) 2ch, var(--text-color) 2ch);
-    color: transparent;
-    background-clip: text;
+legend {
+  margin-block-end: var(--row);
 }
 
-input[type="radio"]:checked:before,
-input[type="radio"]:checked:hover:before {
-    content: var(--radio-content-selected);
+fieldset {
+  min-width: 0;
 }
 
-input[type="radio"]:hover:before {
-    content: var(--radio-content-hovered);
+fieldset > :not(legend) + :not(legend) {
+  margin-block-start: 0;
 }
 
-/* Checkbox */
+:disabled,
+input:is([type="checkbox"], [type="radio"]):disabled + label,
+label:has(> :disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 
-input[type="checkbox"] {
-    /* Add if not using autoprefixer */
-    -webkit-appearance: none;
-    appearance: none;
-    /* For iOS < 15 to remove gradient background */
-    background-color: unset;
-    /* Not removed via appearance */
-    margin: 0;
+/* Text fields: a row of underscores to write on, like a blank in a plain-text
+ * form. The second layer draws a line under every row; the first punches a
+ * 2px gap into it each column so it reads as separate `_` characters. */
 
-    cursor: pointer;
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"], [type="image"]),
+textarea,
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: var(--row);
+  margin: 0 0 var(--row);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 calc(1ch - 2px), var(--background-color) 0 1ch),
+    linear-gradient(transparent calc(var(--row) - 5px), var(--dim-color) 0 calc(var(--row) - 4px), transparent 0);
+  background-size: auto, 100% var(--row);
+  color: var(--strong-color);
+  line-height: var(--row);
+  caret-color: var(--accent-color);
+  caret-shape: block;
+}
 
-    &~label {
-        padding-left: 1rem;
-    }
+::placeholder {
+  color: var(--dim-color);
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* Where selects are customizable, the arrow is a text `v` */
+@supports (appearance: base-select) {
+  select {
+    appearance: base-select;
+    display: flex;
+  }
+
+  select::picker-icon {
+    content: "v";
+    color: var(--accent-color);
+    margin-inline-start: auto;
+  }
+
+  ::picker(select) {
+    appearance: base-select;
+    padding: 0;
+    border: 0;
+    background-color: var(--raised-color);
+    color: var(--text-color);
+  }
+
+  option {
+    padding-inline: 1ch;
+  }
+
+  option::checkmark {
+    content: none;
+  }
+}
+
+option:checked {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+}
+
+input[type="file"] {
+  display: block;
+  margin-block-end: var(--row);
+}
+
+input[type="range"] {
+  accent-color: var(--accent-color);
+}
+
+/* Checkboxes and radios: brackets in ::before, the mark in ::after. The mark
+ * is centred on the middle column, so glyphs wider than 1ch (like ✓, which
+ * comes from a fallback font) never push the closing bracket off the grid. */
+
+input:is([type="checkbox"], [type="radio"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  width: 3ch;
+  height: var(--row);
+  margin: 0 1ch 0 0;
+  vertical-align: top;
+  background-color: unset;
+  cursor: pointer;
+}
+
+input:is([type="checkbox"], [type="radio"])::before,
+input:is([type="checkbox"], [type="radio"])::after {
+  line-height: var(--row);
+  color: var(--text-color);
+}
+
+input:is([type="checkbox"], [type="radio"])::before {
+  display: block;
+  white-space: pre;
+}
+
+input:is([type="checkbox"], [type="radio"])::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 1.5ch;
+  translate: -50% 0;
+  color: var(--accent-color);
 }
 
 input[type="checkbox"]::before {
-    content: var(--checkbox-content);
-    background: linear-gradient(90deg, var(--text-color) 1ch, var(--anchor-color) 1ch, var(--anchor-color) 2ch, var(--text-color) 2ch, var(--text-color) 2ch);
-    color: transparent;
-    background-clip: text;
+  content: var(--checkbox-content);
 }
 
-input[type="checkbox"]:checked:before,
-input[type="checkbox"]:checked:hover:before {
-    content: var(--checkbox-content-selected);
+input[type="radio"]::before {
+  content: var(--radio-content);
 }
 
-input[type="checkbox"]:hover:before {
-    content: var(--checkbox-content-hovered);
+input[type="checkbox"]:hover:not(:disabled)::after {
+  content: var(--checkbox-mark-hovered);
+}
+
+input[type="checkbox"]:checked::after {
+  content: var(--checkbox-mark-selected);
+}
+
+input[type="radio"]:hover:not(:disabled)::after {
+  content: var(--radio-mark-hovered);
+}
+
+input[type="radio"]:checked::after {
+  content: var(--radio-mark-selected);
+}
+
+input:is([type="checkbox"], [type="radio"]):focus-visible {
+  outline-offset: 0;
+}
+
+input:is([type="checkbox"], [type="radio"]) + label {
+  display: inline;
+  margin-inline-end: 2ch;
+}
+
+input:is([type="checkbox"], [type="radio"]):checked + label {
+  color: var(--strong-color);
+}
+
+/* Buttons: <Label>, like an inline HTML tag in Markdown source */
+
+button,
+input:is([type="submit"], [type="reset"], [type="button"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 1ch;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--accent-color);
+  line-height: var(--row);
+  cursor: pointer;
+}
+
+button::before {
+  content: "<";
+}
+
+button::after {
+  content: ">";
+}
+
+button::before,
+button::after {
+  color: var(--dim-color);
+}
+
+button:hover:not(:disabled),
+input:is([type="submit"], [type="reset"], [type="button"]):hover:not(:disabled) {
+  background-color: var(--raised-color);
+}
+
+button:active:not(:disabled) {
+  color: var(--strong-color);
+}
+
+/* Progress and meter: segmented one-column blocks */
+
+progress,
+meter {
+  --segments: calc(1ch - 3px);
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 40ch;
+  height: var(--row);
+  border: 0;
+  background: repeating-linear-gradient(90deg,
+      var(--raised-color) 0 var(--segments),
+      transparent var(--segments) 1ch);
+  background-size: 100% 60%;
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  color: var(--accent-color);
+}
+
+progress::-webkit-progress-bar,
+meter::-webkit-meter-bar {
+  background: transparent;
+  border: 0;
+  height: 60%;
+  margin-block: auto;
+}
+
+progress::-webkit-progress-value,
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value {
+  background: repeating-linear-gradient(90deg,
+      currentColor 0 var(--segments),
+      transparent var(--segments) 1ch);
+  background-size: 1ch 100%;
+  background-repeat: repeat-x;
+  box-shadow: none;
+}
+
+progress::-moz-progress-bar,
+meter::-moz-meter-bar {
+  background: repeating-linear-gradient(90deg,
+      currentColor 0 var(--segments),
+      transparent var(--segments) 1ch);
+  height: 60%;
+  margin-block: auto;
+}
+
+meter:not([optimum]),
+meter:-moz-meter-optimum {
+  color: var(--accent-color);
+}
+
+meter:-moz-meter-sub-optimum {
+  color: var(--warning-color);
+}
+
+meter:-moz-meter-sub-sub-optimum {
+  color: var(--danger-color);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  color: var(--warning-color);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  color: var(--danger-color);
+}
+
+progress:indeterminate::-webkit-progress-bar {
+  background: repeating-linear-gradient(90deg,
+      var(--accent-color) 0 var(--segments),
+      transparent var(--segments) 1ch) 0 0 / 3ch 100% no-repeat;
+  animation: md-scan 1.6s steps(20) infinite alternate;
+}
+
+@keyframes md-scan {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress:indeterminate::-webkit-progress-bar {
+    animation: none;
+  }
+}
+
+/* <label><input type="checkbox"> Text</label> keeps the glyph with its text */
+label:has(> input:is([type="checkbox"], [type="radio"])) {
+  white-space: nowrap;
+  margin-inline-end: 2ch;
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"]):checked) {
+  color: var(--strong-color);
 }

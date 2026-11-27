@@ -1,22 +1,17 @@
-document.querySelectorAll('button[data-open-dialog]').forEach(trigger => {
-  trigger.addEventListener('click', ev => {
-    const dialogId = trigger.dataset.openDialog;
-    if (!dialogId) 
+// Fallback for browsers without invoker commands (`commandfor` / `command`).
+if (!('command' in HTMLButtonElement.prototype)) {
+  document.addEventListener('click', ev => {
+    const trigger = ev.target.closest('button[commandfor]');
+    if (!trigger)
       return;
-    const dialog = document.getElementById(dialogId);
-    if (!(dialog instanceof HTMLDialogElement)) 
+    const dialog = document.getElementById(trigger.getAttribute('commandfor'));
+    if (!(dialog instanceof HTMLDialogElement))
       return;
-    dialog.showModal();
-  })
-});
-
-document.querySelectorAll('button[data-close-dialog]').forEach((button) => {
-  const dialog = button.closest('dialog');
-  if (!dialog) 
-    return;
-
-  const closeData = button.dataset.closeDialog;
-  button.addEventListener('click', () => {
-    dialog.close(closeData);
+    const command = trigger.getAttribute('command');
+    if (command === 'show-modal')
+      dialog.showModal();
+    else if (command === 'close')
+      dialog.close();
   });
-})
+}
+

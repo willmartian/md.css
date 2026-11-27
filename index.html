@@ -3,110 +3,257 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="src/foo.css">
-  <title>foo.css</title>
-  <script defer src="main.js" type="module"></script>
+  <meta name="description" content="A classless stylesheet that makes HTML look like Markdown." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text x='1' y='13' font-family='monospace' font-size='15' fill='%238a857e'>%23</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/md.css">
+  <title>md.css</title>
+  <script defer src="main.js" type="module"></script>
 </head>
 
 <body>
-  <main>
-    <h1>
-      foo.css
-    </h1>
-
-    <p>foo.css is a classless CSS design system for <a href="https://willmartian.com">willmartian.com</a> and other technical blogs.</p>
-
-    
-    <section>
-      <h2>Typography</h2>
-      <p>
-        Paragraphs have a default width that maximizes legibility.
-      </p>
-      <p>
-  
-        Haxx0r ipsum foo Trojan horse new all your base are belong to us ip error private shell fopen semaphore epoch char
-        packet sniffer segfault gurfle bypass. Memory leak bubble sort injection leet malloc brute force double xss mega
-        sudo mountain dew void echo win emacs linux piggyback bin. I'm compiling float bang case cat infinite loop Donald
-        Knuth unix for /dev/null machine code then chown d00dz worm gnu crack packet bar eof while.
-  
-        Lib void brute force bypass nak concurrently all your base are belong to us break leapfrog bit default packet
-        sniffer Linus Torvalds. Man pages packet stack trace Starcraft Donald Knuth pwned worm hello world public giga
-        frack gurfle. Irc fork malloc fopen script kiddies flood blob fail hexadecimal while access semaphore loop mega
-        Trojan horse foo gobble.
-  
-        Bang spoof *.* headers Dennis Ritchie pragma bubble sort mutex d00dz firewall wombat snarf. Win L0phtCrack back
-        door big-endian tera injection flush suitably small values interpreter class hello world client segfault. Boolean
-        buffer emacs highjack concurrently boolean I'm compiling malloc finally char protected void fopen ascii var cd
-        Trojan horse public.
-      </p>
-    </section>
-
-    <hr />
-
-    <section>
-      <h2>
-        Forms
-      </h2>
-      <div>
-        <input type="radio" id="html" name="fav_language" value="HTML"><label for="html">HTML</label><br>
-        <input type="radio" id="css" name="fav_language" value="CSS"><label for="css">CSS</label><br>
-        <input type="radio" id="javascript" name="fav_language" value="JavaScript"><label
-          for="javascript">JavaScript</label>
-      </div>
-  
-      <br/>
-  
-      <div>
-        <input type="checkbox" id="html-cb" name="fav_language" value="HTML"><label for="html-cb">HTML</label><br>
-        <input type="checkbox" id="css-cb" name="fav_language" value="CSS"><label for="css-cb">CSS</label><br>
-        <input type="checkbox" id="javascript-cb" name="fav_language" value="JavaScript"><label
-          for="javascript-cb">JavaScript</label>
-      </div>
-    </section>
-
-    <hr />
-
-    <section>
-      <h2>
-        Lists
-      </h2>
+  <header>
+    <h1>md.css</h1>
+    <p>A classless stylesheet that makes HTML look like Markdown.</p>
+    <nav>
       <ul>
-        <li>Foo</li>
-        <li>Bar</li>
-        <li>Baz</li>
+        <li><a href="#install">install</a></li>
+        <li><a href="#demo">element demos</a></li>
+        <li><a href="#customize">customize</a></li>
+        <li><a href="#prior-art">prior art</a></li>
       </ul>
-  
-      <br/>    
-  
-      <ol>
-        <li>Hi</li>
-        <li>Hello</li>
-        <li>Howdy</li>
-      </ol>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main>
+    <section>
+      <h2 id="install">Install</h2>
+      <pre data-lang="html"><code>&lt;link rel="stylesheet" href="md.css"&gt;</code></pre>
+      <pre data-lang="sh"><code>npm install md.css</code></pre>
     </section>
 
-    <hr />
+    <section>
+      <h2 id="demo">Element demos</h2>
 
-    <button>Button</button>
+      <section>
+        <h3 id="typography">Typography</h3>
+        <figure>
+          <h1>Heading 1</h1>
+          <h2>Heading 2</h2>
+          <h3>Heading 3</h3>
+          <h4>Heading 4</h4>
+          <h5>Heading 5</h5>
+          <h6>Heading 6</h6>
+        </figure>
 
-    <p>This is a <a href="#">link</a>. And this is an <a href="https://example.com">external link.</a></p>
+        <p>
+          <strong>strong</strong>, <em>em</em>, <mark>mark</mark>, <del>del</del>,
+          <ins>ins</ins>, <code>code</code>, <kbd>kbd</kbd>, <samp>samp</samp>,
+          <abbr title="Abbreviation">abbr</abbr>, H<sub>sub</sub>, x<sup>sup</sup>,
+          <small>small</small>, <a href="#demo">link</a>,
+          <a href="https://example.com">external link</a>.
+        </p>
 
-    <dialog id="foo-dialog">
-      <header>
-        <h1>Foo wip</h1>
-        <button class="end" autofocus data-close-dialog>Close</button>
-      </header>
-      <p>This modal dialog has a groovy backdrop!</p>
-    </dialog>
-    <button data-open-dialog="foo-dialog">
-      Show a dialog
-    </button>
+        <p>
+          This is a paragraph. It runs long enough to wrap onto a few lines, so you can see
+          the line height and how the text fills the 80-column measure before it breaks
+          onto the next line.
+        </p>
+
+        <blockquote>
+          <p>
+            This is a blockquote. It wraps onto a second line so you can see that every
+            line gets its own marker.
+          </p>
+          <footer>Author, <cite>Source</cite></footer>
+        </blockquote>
+
+        <hr>
+
+        <address>
+          <a href="mailto:you@example.com">you@example.com</a><br>
+          <a href="tel:+15550100">+1 555 0100</a>
+        </address>
+      </section>
+
+      <section>
+        <h3 id="lists">Lists</h3>
+        <ul>
+          <li>First item</li>
+          <li>Second item
+            <ul>
+              <li>Nested item</li>
+              <li>Nested item</li>
+            </ul>
+          </li>
+          <li>A longer item that wraps onto a second line, so you can see the text stay aligned with the first line.</li>
+        </ul>
+
+        <ol>
+          <li>First</li>
+          <li>Second</li>
+          <li>Third</li>
+        </ol>
+
+        <ul>
+          <li><label><input type="checkbox" checked>Checked task</label></li>
+          <li><label><input type="checkbox">Unchecked task</label></li>
+        </ul>
+
+        <dl>
+          <dt>Term</dt>
+          <dd>Definition</dd>
+          <dt>Another term</dt>
+          <dd>Another definition</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h3 id="code">Code</h3>
+        <pre data-lang="js"><code>console.log("Hello, world!");</code></pre>
+        <p>Inline code: <code>alert(1)</code></p>
+      </section>
+
+      <section>
+        <h3 id="tables">Tables</h3>
+        <table>
+          <caption>Table caption</caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Quantity</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Apples</td><td>3</td><td>$1.20</td></tr>
+            <tr><td>Bananas</td><td>12</td><td>$2.40</td></tr>
+            <tr><td>Cherries</td><td>200</td><td>$9.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 id="media">Media</h3>
+        <figure>
+          <img src="/placeholder.svg" alt="Placeholder image" width="864" height="432">
+          <figcaption>Figure caption</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h3 id="forms">Forms</h3>
+        <form onsubmit="event.preventDefault()">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com">
+
+          <label for="id">Read only</label>
+          <input id="id" readonly value="Read-only value">
+
+          <label for="disabled">Disabled</label>
+          <input id="disabled" disabled value="Disabled value">
+
+          <label for="about">Textarea</label>
+          <textarea id="about" rows="3" placeholder="Placeholder text"></textarea>
+
+          <label for="choice">Select</label>
+          <select id="choice">
+            <option>Option one</option>
+            <option>Option two</option>
+            <option>Option three</option>
+          </select>
+
+          <fieldset>
+            <legend>Fieldset</legend>
+            <label><input type="radio" name="radio" checked>Radio one</label>
+            <label><input type="radio" name="radio">Radio two</label>
+          </fieldset>
+
+          <p><label><input type="checkbox" checked>Checkbox</label></p>
+
+          <p>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+            <button type="button" disabled>Disabled</button>
+          </p>
+        </form>
+
+        <label for="progress">Progress</label>
+        <progress id="progress" value="62" max="100">62%</progress>
+
+        <label for="meter">Meter</label>
+        <meter id="meter" value="0.82" low="0.6" high="0.8" optimum="0.2">82%</meter>
+      </section>
+
+      <section>
+        <h3 id="details">Details</h3>
+        <details>
+          <summary>Summary</summary>
+          <p>Hidden content, shown when open.</p>
+        </details>
+        <details open>
+          <summary>Open by default</summary>
+          <p>Hidden content, shown when open.</p>
+        </details>
+      </section>
+
+      <section>
+        <h3 id="dialog">Dialog</h3>
+        <button commandfor="demo-dialog" command="show-modal">Show the dialog</button>
+
+        <dialog id="demo-dialog">
+          <header>
+            <h2>Sample dialog</h2>
+            <button commandfor="demo-dialog" command="close" aria-label="Close">x</button>
+          </header>
+          <form method="dialog">
+            <fieldset>
+              <legend>Favorite pet?</legend>
+              <label><input type="radio" name="pet" checked>Cats</label>
+              <label><input type="radio" name="pet">Dogs</label>
+              <label><input type="radio" name="pet">Others</label>
+            </fieldset>
+            <footer>
+              <button value="cancel">Cancel</button>
+              <button value="ok" autofocus>Ok</button>
+            </footer>
+          </form>
+        </dialog>
+      </section>
+    </section>
+
+    <section>
+      <h2 id="customize">Customize</h2>
+      <pre data-lang="css"><code>:root {
+  --font: "IBM Plex Mono", monospace;
+  --line-height: 1.5;
+  --text-color: …;
+  --strong-color: …;
+  --dim-color: …;
+  --accent-color: …;
+  --code-color: …;
+  --checkbox-mark-selected: "✓";
+  --details-content: "[+] ";
+}</code></pre>
+    </section>
+
+    <section>
+      <h2 id="prior-art">Prior art</h2>
+      <ul>
+        <li><a href="https://github.com/mrcoles/markdown-css">mrcoles/markdown-css</a></li>
+      </ul>
+    </section>
   </main>
+
+  <hr>
+
+  <footer>
+    <p><small>MIT licensed.</small> <a href="https://github.com/willmartian/md.css">source</a></p>
+  </footer>
 </body>
 
 </html>

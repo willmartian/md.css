@@ -1,13 +1,64 @@
-:root {
-    --background-color: rgb(37, 36, 35);
-    --text-color: rgb(255, 255, 255);
-    --anchor-color: rgb(97, 239, 159);
-    --focus-outline-color: rgb(97, 123, 239);
-    --checkbox-content-selected: '[x]';
-    --checkbox-content-hovered: '[-]';
-    --checkbox-content: '[ ]';
+/*
+ * Design tokens.
+ *
+ * Everything in md.css sits on a character grid: one column is `1ch`,
+ * one row is `var(--row)`. Spacing is always a whole number of rows or
+ * columns, so text lines up vertically like a source file in an editor.
+ */
 
-    --radio-content-selected: '(o)';
-    --radio-content-hovered: '(-)';
-    --radio-content: '( )';
+:root {
+  color-scheme: light dark;
+
+  --font: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --line-height: 1.5;
+  --row: calc(1rem * var(--line-height));
+
+  /* Dark palette */
+  --gray: rgb(138 133 126);
+  --white: rgb(214 210 204);
+  --bright-white: rgb(255 255 255);
+  --green: rgb(97 239 159);
+  --blue: rgb(122 146 255);
+  --yellow: rgb(242 212 106);
+  --red: rgb(255 118 118);
+
+  /* Semantic tokens */
+  --background-color: rgb(37 36 35);
+  --raised-color: rgb(50 48 46);
+  --text-color: var(--white);
+  --strong-color: var(--bright-white);
+  --dim-color: var(--gray);
+  --accent-color: var(--green);
+  --anchor-color: var(--accent-color);
+  --code-color: var(--yellow);
+  --mark-color: var(--yellow);
+  --focus-outline-color: var(--blue);
+  --warning-color: var(--yellow);
+  --danger-color: var(--red);
+
+  /* Form glyphs */
+  --checkbox-content: '[ ]';
+  --checkbox-mark-hovered: '-';
+  --checkbox-mark-selected: '✓';
+  --radio-content: '( )';
+  --radio-mark-hovered: '-';
+  --radio-mark-selected: 'o';
+  --details-content: '[+] ';
+  --details-content-open: '[-] ';
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-color: rgb(251 250 248);
+    --raised-color: rgb(240 238 234);
+    --text-color: rgb(43 42 40);
+    --strong-color: rgb(0 0 0);
+    --dim-color: rgb(117 112 106);
+    --accent-color: rgb(10 125 67);
+    --code-color: rgb(150 98 0);
+    --mark-color: rgb(176 84 0);
+    --focus-outline-color: rgb(61 90 254);
+    --warning-color: rgb(176 120 0);
+    --danger-color: rgb(196 40 40);
+  }
 }
