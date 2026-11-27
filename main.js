@@ -1,3 +1,5 @@
+import "./src/md.js";
+
 // Fallback for browsers without invoker commands (`commandfor` / `command`).
 if (!('command' in HTMLButtonElement.prototype)) {
   document.addEventListener('click', ev => {

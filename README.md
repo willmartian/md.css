@@ -37,6 +37,19 @@ A classless stylesheet that makes HTML look like Markdown.
 
 See `src/variables.css` for all properties.
 
+## Sortable tables
+
+Add `data-sortable` to a table and load `md.js`:
+
+```html
+<table data-sortable>…</table>
+<script type="module" src="md.js"></script>
+```
+
+- Mark the column the rows start sorted by with `aria-sort="ascending"` or `"descending"` on its `<th>`.
+- Cells sort by `data-sort-value`, then a `<time datetime>`, then their text.
+- Without the script, the table is a normal table.
+
 ## Notes
 
 - Use `<button>`, not `<input type="submit">`, to get `<Label>` brackets.

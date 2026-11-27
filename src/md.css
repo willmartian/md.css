@@ -543,6 +543,43 @@ caption {
   color: var(--dim-color);
 }
 
+/* Sortable tables (with md.js): each header is a button, and the sorted
+ * column shows an arrow from its aria-sort state. The arrow slot is always
+ * reserved so columns don't shift when the sort changes. */
+
+th > button,
+th > button:hover:not(:disabled) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+th > button::before {
+  content: none;
+}
+
+th > button::after {
+  content: "";
+  display: inline-block;
+  width: 2ch;
+  text-align: end;
+  color: var(--accent-color);
+}
+
+th > button:hover:not(:disabled) {
+  color: var(--accent-color);
+}
+
+th[aria-sort="ascending"] > button::after {
+  content: "↑";
+}
+
+th[aria-sort="descending"] > button::after {
+  content: "↓";
+}
+
 address {
   font-style: normal;
 }
