@@ -47,8 +47,11 @@
   --details-content-open: '[-] ';
 }
 
+/* Light palette: follows the system setting, or force a theme with
+ * <html data-theme="light"> / <html data-theme="dark">. */
+
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --background-color: rgb(251 250 248);
     --raised-color: rgb(240 238 234);
     --text-color: rgb(43 42 40);
@@ -61,4 +64,23 @@
     --warning-color: rgb(176 120 0);
     --danger-color: rgb(196 40 40);
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background-color: rgb(251 250 248);
+  --raised-color: rgb(240 238 234);
+  --text-color: rgb(43 42 40);
+  --strong-color: rgb(0 0 0);
+  --dim-color: rgb(117 112 106);
+  --accent-color: rgb(10 125 67);
+  --code-color: rgb(150 98 0);
+  --mark-color: rgb(176 84 0);
+  --focus-outline-color: rgb(61 90 254);
+  --warning-color: rgb(176 120 0);
+  --danger-color: rgb(196 40 40);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

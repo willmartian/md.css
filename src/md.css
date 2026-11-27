@@ -362,27 +362,59 @@ ol ::marker {
   content: counter(list-item) ". ";
 }
 
-dt {
-  color: var(--strong-color);
-  font-weight: 600;
+/* Definition lists render as YAML front matter: aligned `key: value` lines
+ * between `---` rows. Values line up in a column after the longest key. */
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1ch;
 }
 
-/* Definition lists use the Markdown Extra `: definition` syntax */
-dd {
-  margin-inline-start: 0;
-  padding-inline-start: 2ch;
-}
-
-dd::before {
-  content: ":";
-  display: inline-block;
-  width: 2ch;
-  margin-inline-start: -2ch;
+dl::before,
+dl::after {
+  content: "---";
+  grid-column: 1 / -1;
   color: var(--dim-color);
 }
 
-dd + dt {
-  margin-block-start: var(--row);
+dt {
+  grid-column: 1;
+  color: var(--strong-color);
+}
+
+dt::after {
+  content: ":";
+  color: var(--dim-color);
+}
+
+dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+/* A heading with metadata: <header><h1>…</h1><dl>…</dl></header>. The dl sits
+ * directly under the heading as a dim byline, without the `---` rows. */
+
+:is(main, article, section) > header {
+  margin-block-end: var(--row);
+}
+
+header > :is(h1, h2, h3, h4, h5, h6):has(+ dl) {
+  margin-block-end: 0;
+}
+
+header > dl {
+  color: var(--dim-color);
+}
+
+header > dl::before,
+header > dl::after {
+  content: none;
+}
+
+header > dl dt {
+  color: inherit;
 }
 
 /* Block quotes: a "> " gutter that repeats on every line */

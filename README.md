@@ -21,7 +21,8 @@ A classless stylesheet that makes HTML look like Markdown.
 | `<blockquote>`               | `>` on every line                  |
 | `<ul>` / `<ol>`              | `-` / `1.`                         |
 | checkbox in `<li>`           | `- [✓] task`                       |
-| `<dl>`                       | `Term` / `: definition`            |
+| `<dl>`                       | `---` / `key: value` / `---`       |
+| `<header>` with `<h1>` + `<dl>` | title, then a dim `key: value` byline |
 | `<table>`                    | pipe table                         |
 | `<hr>`                       | `-----`                            |
 
