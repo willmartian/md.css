@@ -50,6 +50,20 @@ Add `data-sortable` to a table and load `md.js`:
 - Cells sort by `data-sort-value`, then a `<time datetime>`, then their text.
 - Without the script, the table is a normal table.
 
+## Line numbers
+
+Add `data-line-numbers` to the body and load `md.js`:
+
+```html
+<body data-line-numbers>…</body>
+<script type="module" src="md.js"></script>
+```
+
+- A gutter at the window's left edge numbers every row, wrapped lines and blank rows included, and the row under the mouse is highlighted.
+- Media, scrolling code blocks and custom elements are padded to whole rows so the numbers stay aligned. Give block-level custom elements `display: block`.
+- The gutter is hidden from screen readers, can't be selected, and is hidden on narrow screens.
+- Without the script, there's no gutter.
+
 ## Notes
 
 - Use `<button>`, not `<input type="submit">`, to get `<Label>` brackets.

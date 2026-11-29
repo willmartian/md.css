@@ -677,3 +677,69 @@ dialog form[method="dialog"]:not(:has(> :not(button))) {
 ::backdrop {
   background-color: color-mix(in srgb, var(--background-color) 85%, transparent);
 }
+
+/* Line numbers (with md.js): <body data-line-numbers> gets an editor gutter at
+ * the window's left edge, numbering every row, wrapped lines and blank rows
+ * included, and the row under the mouse is highlighted. md.js draws both, and
+ * pads anything off the grid (media, scrolling code blocks, custom elements)
+ * to whole rows so the numbers stay aligned. */
+
+/* No positioned ancestor, so the gutter is placed against the window (the
+ * initial containing block), not the centred body. The hovered row's number
+ * is drawn in the same box on top of it, brightened. */
+:is([data-line-gutter], [data-line-current]) {
+  position: absolute;
+  inset-block-start: var(--row);
+  inset-inline-start: 2ch;
+  /* Four digits, a space and the `|` rule, so the rule stays put from page
+   * to page */
+  min-width: 6ch;
+  line-height: var(--row);
+  white-space: pre;
+  text-align: end;
+  color: var(--dim-color);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+[data-line-current] {
+  color: var(--text-color);
+  background-color: var(--raised-color);
+}
+
+/* Only the number brightens; its `|` stays with the rest of the rule */
+[data-line-current] > span {
+  color: var(--dim-color);
+}
+
+/* The hovered row, across the whole window, behind the text */
+[data-line-highlight] {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: var(--row);
+  background-color: var(--raised-color);
+  pointer-events: none;
+}
+
+/* Media queries can't read --row or ch at the page's font size, so these are
+ * in em at the default 16px. Below 72em the centred column's margin is too
+ * narrow to clear the gutter, so the column makes room itself; below 40em a
+ * gutter costs too much of a phone-width column. */
+@media (max-width: 72em) {
+  body[data-line-numbers] {
+    padding-inline-start: 12ch;
+  }
+}
+
+@media (max-width: 40em) {
+  body[data-line-numbers] {
+    padding-inline-start: 2ch;
+  }
+
+  :is([data-line-gutter], [data-line-current], [data-line-highlight]) {
+    display: none;
+  }
+}
